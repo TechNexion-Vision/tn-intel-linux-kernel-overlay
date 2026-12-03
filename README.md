@@ -21,21 +21,31 @@ configuration and patches provided here.
 
 ## Branches
 
-| Branch | Purpose |
-|---|---|
-| `main` | Standard TechNexion Panther Lake camera kernel |
-| `lexcom` | Lexcom-specific Panther Lake camera kernel |
+| Branch | Kernel | Purpose |
+|---|---|---|
+| `tn_ptl_kernel-6.17` | 6.17 | Standard TechNexion Panther Lake camera kernel |
+| `tn_ptl_kernel-6.17-asus` | 6.17 | ASUS RUC-2000H Panther Lake camera kernel |
+| `tn_ptl_kernel-6.17-biostar` | 6.17 | BIOSTAR BIPTL-IHT Panther Lake camera kernel |
+| `tn_ptl_kernel-6.17-lexcom` | 6.17 | Lexcom-specific Panther Lake camera kernel |
 
-The selected branch must match the branch used by
-`tn-intel-camera-deploy`.
+Branch names follow `tn_<platform>_kernel-<major.minor>[-<customer>]`:
+`<platform>` is the Intel platform (`ptl` = Panther Lake) and
+`<major.minor>` is the upstream Linux kernel version built by
+`tn-intel-linux-kernel-overlay`. Branches of a retired kernel version are
+kept as `archive/<branch>` tags.
+
+The upstream kernel version is set in `config.sh` (`KVERSION`,
+`KPATCHLEVEL`, `KSUBLEVEL`) and must match the version in the branch name.
+`tn-intel-camera-deploy` uses the branch of the same name and checks this.
 
 ## Recommended Usage
 
 Normally, this repository does not need to be cloned or built manually.
-Use the matching branch of `tn-intel-camera-deploy`:
+Use the branch of `tn-intel-camera-deploy` with the same name:
 
 ```bash
-git clone https://github.com/TechNexion-Vision/tn-intel-camera-deploy.git
+git clone --branch tn_ptl_kernel-6.17 \
+  https://github.com/TechNexion-Vision/tn-intel-camera-deploy.git
 cd tn-intel-camera-deploy
 ./ptl-camera.sh --all
 ```
